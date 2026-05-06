@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Zobo by Hamdia — Fresh Sobolo, Daily</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --hibiscus: #9B1B30;
+    --hibiscus-light: #F5E6E9;
+    --hibiscus-dark: #6B0F1F;
+    --gold: #C8922A;
+    --gold-light: #FDF3E3;
+    --cream: #FAF7F2;
+    --text: #1A1A1A;
+    --text-muted: #6B6B6B;
+    --white: #FFFFFF;
+    --border: #E8E0D5;
+    --success: #2D7A4F;
+    --success-bg: #E8F5EE;
+    --danger: #9B1B30;
+    --danger-bg: #F5E6E9;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--text); }
+
+  /* NAV */
+  nav {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .logo { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--hibiscus); letter-spacing: -0.5px; }
+  .logo span { color: var(--gold); font-style: italic; }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { text-decoration: none; color: var(--text-muted); font-size: 0.875rem; font-weight: 500; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--hibiscus); }
+  .nav-cta {
+    background: var(--hibiscus);
+    color: var(--white);
+    border: none;
+    padding: 0.5rem 1.25rem;
+    border-radius: 24px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .nav-cta:hover { background: var(--hibiscus-dark); }
+
+  /* HERO */
+  .hero {
+    background: var(--hibiscus);
+    color: var(--white);
+    padding: 6rem 2rem 5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 70% 20%, #C8922A22 0%, transparent 60%),
+                radial-gradient(ellipse at 20% 80%, #ffffff11 0%, transparent 50%);
+  }
+  .hero-tag {
+    display: inline-block;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    color: var(--white);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 0.4rem 1rem;
+    border-radius: 20px;
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    line-height: 1.15;
+    margin-bottom: 1rem;
+    position: relative;
+  }
+  .hero h1 em { font-style: italic; color: #FAC775; }
+  .hero p {
+    font-size: 1.1rem;
+    opacity: 0.85;
+    max-width: 480px;
+    margin: 0 auto 2.5rem;
+    font-weight: 300;
+    line-height: 1.7;
+    position: relative;
+  }
+  .hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; position: relative; }
+  .btn-white {
+    background: var(--white);
+    color: var(--hibiscus);
+    border: none;
+    padding: 0.75rem 2rem;
+    border-radius: 32px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .btn-white:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.15); }
+  .btn-outline-white {
+    background: transparent;
+    color: var(--white);
+    border: 1.5px solid rgba(255,255,255,0.6);
+    padding: 0.75rem 2rem;
+    border-radius: 32px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .btn-outline-white:hover { background: rgba(255,255,255,0.1); }
+
+  /* FLAVORS */
+  .section { padding: 5rem 2rem; max-width: 1100px; margin: 0 auto; }
+  .section-label {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    color: var(--text);
+    margin-bottom: 1rem;
+  }
+  .section-sub { color: var(--text-muted); font-size: 0.95rem; line-height: 1.7; max-width: 500px; margin-bottom: 3rem; }
+
+  .flavors-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; }
+  .flavor-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.5rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+  }
+  .flavor-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: var(--hibiscus);
+    transform: scaleX(0);
+    transition: transform 0.3s;
+    transform-origin: left;
+  }
+  .flavor-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(155,27,48,0.1); }
+  .flavor-card:hover::before { transform: scaleX(1); }
+  .flavor-emoji { font-size: 2rem; margin-bottom: 0.75rem; display: block; }
+  .flavor-name { font-family: 'Playfair Display', serif; font-size: 1.15rem; margin-bottom: 0.25rem; }
+  .flavor-desc { font-size: 0.82rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 1rem; }
+  .flavor-price { font-size: 1rem; font-weight: 500; color: var(--hibiscus); }
+
+  /* ORDER SECTION */
+  #order { background: var(--white); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 5rem 2rem; }
+  .order-inner { max-width: 860px; margin: 0 auto; }
+  .order-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-top: 2rem; }
+  @media(max-width: 600px) { .order-form-grid { grid-template-columns: 1fr; } }
+  .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+  .form-group.full { grid-column: 1 / -1; }
+  label { font-size: 0.82rem; font-weight: 500; color: var(--text-muted); letter-spacing: 0.3px; }
+  input, select, textarea {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.65rem 0.9rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    color: var(--text);
+    background: var(--cream);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  input:focus, select:focus, textarea:focus { border-color: var(--hibiscus); background: var(--white); }
+  textarea { resize: vertical; min-height: 80px; }
+  .btn-submit {
+    background: var(--hibiscus);
+    color: var(--white);
+    border: none;
+    padding: 0.85rem 2.5rem;
+    border-radius: 32px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    margin-top: 0.5rem;
+    transition: background 0.2s, transform 0.15s;
+    width: 100%;
+  }
+  .btn-submit:hover { background: var(--hibiscus-dark); transform: translateY(-1px); }
+
+  /* TODAY'S ORDERS BOARD */
+  #dashboard { padding: 5rem 2rem; max-width: 1100px; margin: 0 auto; }
+  .stats-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1rem; margin-bottom: 2.5rem; }
+  .stat-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.25rem 1.5rem;
+  }
+  .stat-label { font-size: 0.78rem; color: var(--text-muted); font-weight: 500; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 0.4rem; }
+  .stat-val { font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--hibiscus); }
+  .stat-val.gold { color: var(--gold); }
+
+  .orders-table-wrap { background: var(--white); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; }
+  .table-head { padding: 1rem 1.5rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+  .table-head h3 { font-family: 'Playfair Display', serif; font-size: 1.1rem; }
+  .orders-table { width: 100%; border-collapse: collapse; }
+  .orders-table th { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-muted); font-weight: 500; padding: 0.75rem 1.5rem; text-align: left; border-bottom: 1px solid var(--border); background: var(--cream); }
+  .orders-table td { padding: 0.85rem 1.5rem; font-size: 0.9rem; border-bottom: 1px solid var(--border); }
+  .orders-table tr:last-child td { border-bottom: none; }
+  .orders-table tr:hover td { background: var(--cream); }
+  .badge {
+    display: inline-block;
+    padding: 0.2rem 0.65rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 500;
+  }
+  .badge-pending { background: #FEF3C7; color: #92400E; }
+  .badge-confirmed { background: var(--success-bg); color: var(--success); }
+  .badge-done { background: #E0E7FF; color: #3730A3; }
+  .no-orders { text-align: center; padding: 3rem; color: var(--text-muted); font-style: italic; }
+
+  /* EXPENSES */
+  #expenses { background: var(--white); border-top: 1px solid var(--border); padding: 5rem 2rem; }
+  .expenses-inner { max-width: 860px; margin: 0 auto; }
+  .expense-form-row { display: grid; grid-template-columns: 1fr 1fr 1fr auto; gap: 1rem; align-items: end; margin-top: 2rem; margin-bottom: 2rem; }
+  @media(max-width: 600px) { .expense-form-row { grid-template-columns: 1fr 1fr; } }
+  .btn-add {
+    background: var(--gold);
+    color: var(--white);
+    border: none;
+    padding: 0.65rem 1.25rem;
+    border-radius: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.2s;
+  }
+  .btn-add:hover { background: #a97220; }
+  .expense-list { border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+  .expense-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.85rem 1.25rem;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.9rem;
+  }
+  .expense-item:last-child { border-bottom: none; }
+  .expense-item:hover { background: var(--cream); }
+  .exp-cat { font-size: 0.75rem; color: var(--text-muted); }
+  .exp-amount { font-weight: 500; color: var(--hibiscus); }
+  .btn-del { background: none; border: none; color: var(--text-muted); cursor: pointer; font-size: 1rem; padding: 0.2rem 0.4rem; border-radius: 4px; }
+  .btn-del:hover { background: var(--danger-bg); color: var(--danger); }
+  .expense-total { display: flex; justify-content: flex-end; align-items: center; gap: 1rem; padding: 1rem 1.25rem; background: var(--gold-light); border: 1px solid #e9c97a; border-radius: 0 0 12px 12px; margin-top: -1px; }
+  .expense-total span { font-size: 0.85rem; color: var(--text-muted); }
+  .expense-total strong { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--gold); }
+
+  /* TOAST */
+  .toast {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    background: var(--text);
+    color: var(--white);
+    padding: 0.75rem 1.5rem;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    transform: translateY(100px);
+    opacity: 0;
+    transition: all 0.3s;
+    z-index: 999;
+  }
+  .toast.show { transform: translateY(0); opacity: 1; }
+
+  /* FOOTER */
+  footer { background: var(--hibiscus-dark); color: rgba(255,255,255,0.7); text-align: center; padding: 2rem; font-size: 0.85rem; }
+  footer strong { color: var(--white); }
+
+  /* Animations */
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  .fade-up { animation: fadeUp 0.5s ease forwards; }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="logo">Zobo <span>by Hamdia</span></div>
+  <ul class="nav-links">
+    <li><a href="#flavors">Flavours</a></li>
+    <li><a href="#order">Order</a></li>
+    <li><a href="#dashboard">Today's Orders</a></li>
+    <li><a href="#expenses">Expenses</a></li>
+  </ul>
+  <button class="nav-cta" onclick="scrollTo('#order')">Order Now</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-tag">🌺 Handcrafted in Accra</div>
+  <h1>Fresh Sobolo,<br><em>Every Single Day</em></h1>
+  <p>Real hibiscus. Real ginger. Real love. Hamdia's Zobo is made fresh each morning — order yours before she leaves the house.</p>
+  <div class="hero-btns">
+    <button class="btn-white" onclick="scrollTo('#order')">Place an Order</button>
+    <button class="btn-outline-white" onclick="scrollTo('#flavors')">See Flavours</button>
+  </div>
+</section>
+
+<!-- FLAVOURS -->
+<section class="section" id="flavors">
+  <div class="section-label">What We Offer</div>
+  <h2 class="section-title">Pick Your Flavour</h2>
+  <p class="section-sub">All drinks are brewed fresh daily with dried hibiscus petals, ginger, cloves, and a touch of sweetness.</p>
+  <div class="flavors-grid" id="flavors-grid"></div>
+</section>
+
+<!-- ORDER -->
+<section id="order">
+  <div class="order-inner">
+    <div class="section-label">Place an Order</div>
+    <h2 class="section-title">Order Before She Leaves 🏠</h2>
+    <p class="section-sub">Fill in your details so Hamdia knows exactly how many bottles to prepare today.</p>
+    <div class="order-form-grid">
+      <div class="form-group">
+        <label>Your Name</label>
+        <input type="text" id="o-name" placeholder="e.g. Abena Mensah" />
+      </div>
+      <div class="form-group">
+        <label>Phone / WhatsApp</label>
+        <input type="tel" id="o-phone" placeholder="e.g. 0244 000 000" />
+      </div>
+      <div class="form-group">
+        <label>Flavour</label>
+        <select id="o-flavor">
+          <option value="">-- Choose flavour --</option>
+          <option>Classic Zobo</option>
+          <option>Ginger Blast</option>
+          <option>Pineapple Zobo</option>
+          <option>Lemon Zobo</option>
+          <option>Ginger + Lemon Mix</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Quantity (bottles)</label>
+        <input type="number" id="o-qty" min="1" max="20" placeholder="1" />
+      </div>
+      <div class="form-group">
+        <label>Size</label>
+        <select id="o-size">
+          <option>Small (500ml) — GH₵8</option>
+          <option>Large (1 litre) — GH₵15</option>
+          <option>Family Pack (2L) — GH₵25</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Delivery / Pickup Area</label>
+        <input type="text" id="o-location" placeholder="e.g. East Legon, Madina..." />
+      </div>
+      <div class="form-group full">
+        <label>Any special requests?</label>
+        <textarea id="o-note" placeholder="e.g. less sugar, extra ginger..."></textarea>
+      </div>
+      <div class="form-group full">
+        <button class="btn-submit" onclick="submitOrder()">✔ Submit My Order</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DASHBOARD -->
+<section id="dashboard">
+  <div class="section-label">Owner Dashboard</div>
+  <h2 class="section-title">Today's Orders</h2>
+  <p class="section-sub">All orders submitted for today. Use this to prep before leaving the house.</p>
+  <div class="stats-row" id="stats-row">
+    <div class="stat-card"><div class="stat-label">Total Orders</div><div class="stat-val" id="stat-total">0</div></div>
+    <div class="stat-card"><div class="stat-label">Bottles Needed</div><div class="stat-val" id="stat-bottles">0</div></div>
+    <div class="stat-card"><div class="stat-label">Est. Revenue</div><div class="stat-val gold" id="stat-revenue">GH₵0</div></div>
+    <div class="stat-card"><div class="stat-label">Pending</div><div class="stat-val" id="stat-pending">0</div></div>
+  </div>
+  <div class="orders-table-wrap">
+    <div class="table-head">
+      <h3>Orders List</h3>
+      <button class="btn-add" onclick="clearOrders()" style="background:var(--hibiscus)">Clear All</button>
+    </div>
+    <table class="orders-table">
+      <thead>
+        <tr>
+          <th>#</th><th>Name</th><th>Phone</th><th>Flavour</th><th>Qty</th><th>Size</th><th>Location</th><th>Status</th><th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="orders-body"></tbody>
+    </table>
+    <div id="no-orders" class="no-orders">No orders yet today. Share the site and watch them roll in! 🌺</div>
+  </div>
+</section>
+
+<!-- EXPENSES -->
+<section id="expenses">
+  <div class="expenses-inner">
+    <div class="section-label">Track Your Costs</div>
+    <h2 class="section-title">Expense Tracker</h2>
+    <p class="section-sub">Log ingredients, transport and supplies to know your profit margin every day.</p>
+    <div class="expense-form-row">
+      <div class="form-group">
+        <label>Description</label>
+        <input type="text" id="e-desc" placeholder="e.g. Dried hibiscus" />
+      </div>
+      <div class="form-group">
+        <label>Category</label>
+        <select id="e-cat">
+          <option>Ingredients</option>
+          <option>Packaging</option>
+          <option>Transport</option>
+          <option>Equipment</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Amount (GH₵)</label>
+        <input type="number" id="e-amount" placeholder="0.00" min="0" />
+      </div>
+      <button class="btn-add" onclick="addExpense()">+ Add</button>
+    </div>
+    <div class="expense-list" id="expense-list">
+      <div class="no-orders" style="padding:2rem">No expenses logged yet.</div>
+    </div>
+    <div class="expense-total">
+      <span>Total Expenses:</span>
+      <strong id="exp-total">GH₵0.00</strong>
+    </div>
+  </div>
+</section>
+
+<div class="toast" id="toast"></div>
+
+<footer>
+  Made with 🌺 for <strong>Zobo by Hamdia</strong> · Accra, Ghana
+</footer>
+
+<script>
+const flavours = [
+  { emoji:"🌺", name:"Classic Zobo", desc:"Pure hibiscus with cloves and a whisper of ginger. The one that started it all.", price:"From GH₵8" },
+  { emoji:"🔥", name:"Ginger Blast", desc:"Double ginger, extra kick. Perfect for those who like it hot.", price:"From GH₵8" },
+  { emoji:"🍍", name:"Pineapple Zobo", desc:"Tropical sweetness meets hibiscus tartness. A Ghana summer in a bottle.", price:"From GH₵10" },
+  { emoji:"🍋", name:"Lemon Zobo", desc:"Bright, citrusy, and refreshing. Less sugar, more zing.", price:"From GH₵10" },
+  { emoji:"✨", name:"Ginger + Lemon Mix", desc:"Our best-seller. The perfect balance of heat and citrus.", price:"From GH₵10" },
+];
+
+const grid = document.getElementById('flavors-grid');
+flavours.forEach(f => {
+  grid.innerHTML += `<div class="flavor-card"><span class="flavor-emoji">${f.emoji}</span><div class="flavor-name">${f.name}</div><div class="flavor-desc">${f.desc}</div><div class="flavor-price">${f.price}</div></div>`;
+});
+
+let orders = JSON.parse(localStorage.getItem('hamdia_orders') || '[]');
+let expenses = JSON.parse(localStorage.getItem('hamdia_expenses') || '[]');
+
+function scrollTo(id) { document.querySelector(id).scrollIntoView({ behavior:'smooth' }); }
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+function sizePrice(size) {
+  if (size.includes('500ml')) return 8;
+  if (size.includes('1 litre')) return 15;
+  if (size.includes('2L')) return 25;
+  return 8;
+}
+
+function submitOrder() {
+  const name = document.getElementById('o-name').value.trim();
+  const phone = document.getElementById('o-phone').value.trim();
+  const flavor = document.getElementById('o-flavor').value;
+  const qty = parseInt(document.getElementById('o-qty').value) || 1;
+  const size = document.getElementById('o-size').value;
+  const location = document.getElementById('o-location').value.trim();
+  const note = document.getElementById('o-note').value.trim();
+  if (!name || !phone || !flavor) { showToast('⚠️ Please fill in name, phone and flavour.'); return; }
+  const order = { id: Date.now(), name, phone, flavor, qty, size, location, note, status: 'pending', time: new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}) };
+  orders.push(order);
+  localStorage.setItem('hamdia_orders', JSON.stringify(orders));
+  renderOrders();
+  ['o-name','o-phone','o-qty','o-note'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('o-flavor').value = '';
+  showToast('✅ Order submitted! Hamdia will prepare yours.');
+  scrollTo('#dashboard');
+}
+
+function renderOrders() {
+  const body = document.getElementById('orders-body');
+  const noOrders = document.getElementById('no-orders');
+  if (!orders.length) { body.innerHTML = ''; noOrders.style.display = 'block'; }
+  else {
+    noOrders.style.display = 'none';
+    body.innerHTML = orders.map((o, i) => `
+      <tr>
+        <td style="color:var(--text-muted);font-size:.8rem">${i+1}</td>
+        <td><strong>${o.name}</strong><br><span style="font-size:.78rem;color:var(--text-muted)">${o.time}</span></td>
+        <td>${o.phone}</td>
+        <td>${o.flavor}</td>
+        <td style="font-weight:500">${o.qty}</td>
+        <td style="font-size:.82rem">${o.size.split(' —')[0]}</td>
+        <td style="font-size:.85rem">${o.location || '—'}</td>
+        <td>
+          <select class="badge" onchange="updateStatus(${o.id}, this.value)" style="border:none;cursor:pointer;background:${statusBg(o.status)};color:${statusColor(o.status)};border-radius:20px;padding:.2rem .5rem;font-size:.75rem;font-weight:500">
+            <option value="pending" ${o.status==='pending'?'selected':''}>Pending</option>
+            <option value="confirmed" ${o.status==='confirmed'?'selected':''}>Confirmed</option>
+            <option value="done" ${o.status==='done'?'selected':''}>Done</option>
+          </select>
+        </td>
+        <td><button class="btn-del" onclick="deleteOrder(${o.id})">✕</button></td>
+      </tr>
+    `).join('');
+  }
+  renderStats();
+}
+
+function statusBg(s) { return s==='confirmed'?'#E8F5EE':s==='done'?'#E0E7FF':'#FEF3C7'; }
+function statusColor(s) { return s==='confirmed'?'#2D7A4F':s==='done'?'#3730A3':'#92400E'; }
+
+function updateStatus(id, status) {
+  orders = orders.map(o => o.id === id ? {...o, status} : o);
+  localStorage.setItem('hamdia_orders', JSON.stringify(orders));
+  renderOrders();
+}
+function deleteOrder(id) {
+  orders = orders.filter(o => o.id !== id);
+  localStorage.setItem('hamdia_orders', JSON.stringify(orders));
+  renderOrders();
+  showToast('Order removed.');
+}
+function clearOrders() {
+  if (!orders.length || !confirm('Clear all orders for today?')) return;
+  orders = [];
+  localStorage.setItem('hamdia_orders', JSON.stringify(orders));
+  renderOrders();
+}
+
+function renderStats() {
+  const total = orders.length;
+  const bottles = orders.reduce((s, o) => s + (o.qty || 1), 0);
+  const revenue = orders.reduce((s, o) => s + sizePrice(o.size) * (o.qty || 1), 0);
+  const pending = orders.filter(o => o.status === 'pending').length;
+  document.getElementById('stat-total').textContent = total;
+  document.getElementById('stat-bottles').textContent = bottles;
+  document.getElementById('stat-revenue').textContent = 'GH₵' + revenue;
+  document.getElementById('stat-pending').textContent = pending;
+}
+
+function addExpense() {
+  const desc = document.getElementById('e-desc').value.trim();
+  const cat = document.getElementById('e-cat').value;
+  const amount = parseFloat(document.getElementById('e-amount').value);
+  if (!desc || !amount || amount <= 0) { showToast('⚠️ Please enter description and amount.'); return; }
+  expenses.push({ id: Date.now(), desc, cat, amount });
+  localStorage.setItem('hamdia_expenses', JSON.stringify(expenses));
+  document.getElementById('e-desc').value = '';
+  document.getElementById('e-amount').value = '';
+  renderExpenses();
+  showToast('Expense added!');
+}
+
+function deleteExpense(id) {
+  expenses = expenses.filter(e => e.id !== id);
+  localStorage.setItem('hamdia_expenses', JSON.stringify(expenses));
+  renderExpenses();
+}
+
+function renderExpenses() {
+  const list = document.getElementById('expense-list');
+  if (!expenses.length) {
+    list.innerHTML = '<div class="no-orders" style="padding:2rem">No expenses logged yet.</div>';
+    document.getElementById('exp-total').textContent = 'GH₵0.00';
+    return;
+  }
+  list.innerHTML = expenses.map(e => `
+    <div class="expense-item">
+      <div>
+        <div style="font-weight:500">${e.desc}</div>
+        <div class="exp-cat">${e.cat}</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:1rem">
+        <span class="exp-amount">GH₵${e.amount.toFixed(2)}</span>
+        <button class="btn-del" onclick="deleteExpense(${e.id})">✕</button>
+      </div>
+    </div>
+  `).join('');
+  const total = expenses.reduce((s, e) => s + e.amount, 0);
+  document.getElementById('exp-total').textContent = 'GH₵' + total.toFixed(2);
+}
+
+renderOrders();
+renderExpenses();
+</script>
+</body>
+</html>
